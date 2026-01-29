@@ -1,0 +1,27 @@
+<view style="padding: 20px; min-height: 100vh; display: flex; flex-direction: column; justify-content: center; align-items: center; box-sizing: border-box; background: #f8f8f8;">
+  
+  <view style="font-size: 30px; font-weight: bold; margin-bottom: 50px; color: #333;">平安守护</view>
+
+  <view wx:if="{{!isRegistered}}" style="width: 100%; background: #fff; padding: 25px; border-radius: 15px; box-shadow: 0 4px 15px rgba(0,0,0,0.05);">
+    <input placeholder="您的姓名" bindinput="onNameInput" style="height: 55px; border-bottom: 1px solid #eee; margin-bottom: 20px; font-size: 18px;" />
+    <input placeholder="电话号码" type="number" bindinput="onPhoneInput" style="height: 55px; border-bottom: 1px solid #eee; margin-bottom: 20px; font-size: 18px;" />
+    <input placeholder="居住地址" bindinput="onAddrInput" style="height: 55px; border-bottom: 1px solid #eee; margin-bottom: 25px; font-size: 18px;" />
+    <button type="primary" bindtap="registerUser" style="height: 55px; line-height: 55px; font-size: 18px; border-radius: 10px; background: #07c160;">完成登记并报平安</button>
+  </view>
+
+  <view wx:else style="text-align: center; width: 100%;">
+    <button bindtap="doCheckIn" style="width: 240px; height: 240px; border-radius: 120px; background: {{hasCheckedToday ? '#ccc' : '#07c160'}}; color: white; font-size: 40px; font-weight: bold; display: flex; align-items: center; justify-content: center; margin: 0 auto; box-shadow: 0 10px 30px {{hasCheckedToday ? 'rgba(0,0,0,0.1)' : 'rgba(7,193,96,0.3)'}}; border: none; transition: all 0.3s;">
+      {{hasCheckedToday ? '已打卡' : '报平安'}}
+    </button>
+    
+    <view style="margin-top: 50px;">
+      <view style="color: #999; font-size: 16px;">最后报平安时间</view>
+      <view style="font-size: 20px; color: #333; margin-top: 10px; font-weight: 500;">{{lastCheckTime}}</view>
+    </view>
+  </view>
+
+  <view bindtap="onAdminTap" style="position: fixed; bottom: 40px; color: #ddd; font-size: 14px; letter-spacing: 1px;">
+    —— 系统版本 v1.0.8 ——
+  </view>
+
+</view>

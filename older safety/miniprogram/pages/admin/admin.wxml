@@ -1,0 +1,25 @@
+<view style="padding: 15px; background: #f8f8f8; min-height: 100vh;">
+  <view style="font-size: 22px; font-weight: bold; margin-bottom: 20px;">社区平安看板</view>
+
+  <view wx:for="{{elderlyList}}" wx:key="_id" style="background: white; margin-bottom: 12px; border-radius: 10px; border-left: 6px solid {{item.status.color}}; padding: 15px; box-shadow: 0 2px 8px rgba(0,0,0,0.06);">
+    <view style="display: flex; justify-content: space-between; align-items: center;">
+      <view>
+        <view style="font-size: 18px; font-weight: bold;">{{item.name}}</view>
+        <view style="color: {{item.status.color}}; font-size: 14px; margin-top: 4px; font-weight: bold;">{{item.status.text}}</view>
+      </view>
+      
+      <button 
+        size="mini" 
+        bindtap="callElder" 
+        data-phone="{{item.phone}}" 
+        style="background: #07c160; color: white; margin: 0; border-radius: 15px; padding: 0 15px;"
+      >
+        拨号联系
+      </button>
+    </view>
+    
+    <view style="margin-top: 10px; font-size: 14px; color: #666; border-top: 1px dashed #eee; padding-top: 10px;">
+      📍 地址：{{item.address}}
+    </view>
+  </view>
+</view>
